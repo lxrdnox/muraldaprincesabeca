@@ -1,3 +1,4 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 
 
@@ -1114,6 +1115,53 @@
   </div>
 </div>
 
+<style>
+.chapter-intro {
+  box-sizing:border-box; width:min(94vw,540px); max-height:92dvh;
+  padding:24px 16px; margin:auto; border:0; background:transparent;
+  color:#543347; font:600 17px/1.55 Nunito,"Segoe UI",sans-serif;
+  text-align:center; scrollbar-width:none; text-wrap:balance;
+}
+.chapter-intro::backdrop {
+  background:rgba(255,240,248,.8);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+}
+body:has(.chapter-intro[open]) {overflow:hidden}
+.chapter-intro img {width:52px; height:52px; image-rendering:pixelated}
+.chapter-intro h2 {color:#ab3266; font:900 clamp(30px,5vw,42px)/1.1 Nunito,"Segoe UI",sans-serif; letter-spacing:-.035em; margin:8px 0 20px}
+.chapter-intro p {margin:0 auto 14px;max-width:430px}
+.chapter-intro form {display:grid;gap:12px;max-width:312px;margin:26px auto 0}
+.chapter-intro a,.chapter-intro button {
+  display:block; padding:13px 10px; border:1px solid #e6afc9;
+  border-radius:15px; background:#fff9fc; color:#96335f;
+  text-decoration:none; font:800 16px/1.35 Nunito,"Segoe UI",sans-serif;
+  cursor:pointer; transition:transform .2s;
+}
+.chapter-intro a {color:#fff; background:#b5366c; border-color:#b5366c; box-shadow:0 6px 18px #ad30652e}
+.chapter-intro :is(a,button):hover {transform:translateY(-2px)}
+.chapter-intro :is(a,button):focus-visible {outline:3px solid #8b4c8e;outline-offset:3px}
+@media(max-width:430px){.chapter-intro {font-size:16px;padding:16px 12px}}
+</style>
+<dialog class="chapter-intro" aria-labelledby="chapter-heading">
+  <h2 id="chapter-heading">Um novo capítulo da nossa história</h2>
+  <p>Minha princesa, cada cartinha que escrevemos continua guardada aqui.</p>
+  <p>Preparei um cantinho novo pra gente. Vamos escrever juntos a próxima página?</p>
+  <form method="dialog">
+    <a href="https://lxrdnox.github.io/muralprincesabecacss/?v=minha-princesa">Começar um novo capítulo</a>
+    <button type="submit">Ver mensagens antigas</button>
+  </form>
+</dialog>
+<script>
+(function () {
+  const intro = document.querySelector('.chapter-intro')
+  if (new URLSearchParams(location.search).get('v') === 'memorias') return
+  const bow = document.querySelector('.nav-brand img').cloneNode()
+  bow.removeAttribute('style')
+  bow.alt = ''
+  intro.prepend(bow)
+  intro.showModal()
+})()
+</script>
 <!-- HERO -->
 <div class="hero">
   <div class="hero-left">
