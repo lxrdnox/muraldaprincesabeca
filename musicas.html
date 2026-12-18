@@ -197,7 +197,10 @@
     });
     db.collection('configuracoes').where('type', '==', 'music-history').onSnapshot(function (snapshot) {
       musicHistoryEntries = [];
-      snapshot.forEach(function (doc) { musicHistoryEntries.push(doc.data()); });
+      snapshot.forEach(function (doc) {
+        var entry = doc.data();
+        if (entry.chapter !== 'capitulo2') musicHistoryEntries.push(entry);
+      });
       historyFailed = false;
       renderMusicHistory();
     }, function (err) {
